@@ -140,6 +140,21 @@ describe('anynum', () => {
 
   // ─── Edge cases ───────────────────────────────────────────────────────────────
 
+  it('normalizes all ten digits in additional Unicode 17.0 decimal sets', () => {
+    const zeros = [
+      0x07C0, 0xA620, 0xA8D0, 0xA900, 0xA9D0, 0xA9F0, 0xAA50, 0xABF0,
+      0x10D40, 0x116D0, 0x116DA, 0x11DE0, 0x16130, 0x16D70, 0x1CCF0, 0x1E5F1,
+    ];
+    for (const zero of zeros) {
+      const digits = Array.from({ length: 10 }, (_, i) => String.fromCodePoint(zero + i)).join('');
+      expect(anynum(digits)).toBe('0123456789');
+    }
+  });
+
+  it('handles adjacent Myanmar digit sets without changing surrounding text', () => {
+    expect(anynum('ဝ\u{116D9}\u{116DA}📦')).toBe('ဝ90📦');
+  });
+
   it('single digit', () => {
     expect(anynum('५')).toBe('5');
   });
