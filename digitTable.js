@@ -10,7 +10,7 @@
  * Acceptable for a one-time init; lookup is a single array index.
  */
 
-// All known Unicode Nd (decimal digit) script zero code points.
+// Unicode 17.0 Nd (decimal digit) script zero code points.
 // Each script has exactly 10 consecutive digits: zero+0 .. zero+9.
 const SCRIPT_ZEROS = [
   // Basic Latin (ASCII) — included for completeness / pass-through
@@ -19,6 +19,7 @@ const SCRIPT_ZEROS = [
   // Arabic scripts
   0x0660, // Arabic-Indic ٠١٢٣٤٥٦٧٨٩
   0x06F0, // Extended Arabic-Indic (Urdu/Persian/Sindhi) ۰۱۲۳
+  0x07C0, // NKo ߀߁߂߃߄߅߆߇߈߉
 
   // Indic scripts
   0x0966, // Devanagari ०१२३४५६७८९
@@ -30,7 +31,7 @@ const SCRIPT_ZEROS = [
   0x0C66, // Telugu ౦౧౨౩౪౫౬౭౮౯
   0x0CE6, // Kannada ೦೧೨೩೪೫೬೭೮೯
   0x0D66, // Malayalam ൦൧൨൩൪൫൬൭൮൯
-  0x0DE6, // Sinhala Archaic ෦෧෨෩෪෫෬෭෮෯
+  0x0DE6, // Sinhala Lith ෦෧෨෩෪෫෬෭෮෯
 
   // Southeast Asian scripts
   0x0E50, // Thai ๐๑๒๓๔๕๖๗๘๙
@@ -48,6 +49,13 @@ const SCRIPT_ZEROS = [
   0x1BB0, // Sundanese ᮰᮱᮲᮳᮴᮵᮶᮷᮸᮹
   0x1C40, // Lepcha ᱀᱁᱂᱃᱄᱅᱆᱇᱈᱉
   0x1C50, // Ol Chiki ᱐᱑᱒᱓᱔᱕᱖᱗᱘᱙
+  0xA620, // Vai ꘠꘡꘢꘣꘤꘥꘦꘧꘨꘩
+  0xA8D0, // Saurashtra ꣐꣑꣒꣓꣔꣕꣖꣗꣘꣙
+  0xA900, // Kayah Li ꤀꤁꤂꤃꤄꤅꤆꤇꤈꤉
+  0xA9D0, // Javanese ꧐꧑꧒꧓꧔꧕꧖꧗꧘꧙
+  0xA9F0, // Myanmar Tai Laing ꧰꧱꧲꧳꧴꧵꧶꧷꧸꧹
+  0xAA50, // Cham ꩐꩑꩒꩓꩔꩕꩖꩗꩘꩙
+  0xABF0, // Meetei Mayek ꯰꯱꯲꯳꯴꯵꯶꯷꯸꯹
 
   // Fullwidth (CJK context)
   0xFF10, // Fullwidth ０１２３４５６７８９
@@ -62,6 +70,7 @@ const SCRIPT_ZEROS = [
   // Other scripts
   0x104A0, // Osmanya 𐒠𐒡𐒢𐒣𐒤𐒥𐒦𐒧𐒨𐒩
   0x10D30, // Hanifi Rohingya 𐴰𐴱𐴲𐴳𐴴𐴵𐴶𐴷𐴸𐴹
+  0x10D40, // Garay 𐵀𐵁𐵂𐵃𐵄𐵅𐵆𐵇𐵈𐵉
   0x11066, // Brahmi 𑁦𑁧𑁨𑁩𑁪𑁫𑁬𑁭𑁮𑁯
   0x110F0, // Sora Sompeng 𑃰𑃱𑃲𑃳𑃴𑃵𑃶𑃷𑃸𑃹
   0x11136, // Chakma 𑄶𑄷𑄸𑄹𑄺𑄻𑄼𑄽𑄾𑄿
@@ -71,20 +80,27 @@ const SCRIPT_ZEROS = [
   0x114D0, // Tirhuta 𑓐𑓑𑓒𑓓𑓔𑓕𑓖𑓗𑓘𑓙
   0x11650, // Modi 𑙐𑙑𑙒𑙓𑙔𑙕𑙖𑙗𑙘𑙙
   0x116C0, // Takri 𑛀𑛁𑛂𑛃𑛄𑛅𑛆𑛇𑛈𑛉
+  0x116D0, // Myanmar Pao 𑛐𑛑𑛒𑛓𑛔𑛕𑛖𑛗𑛘𑛙
+  0x116DA, // Myanmar Eastern Pwo Karen 𑛚𑛛𑛜𑛝𑛞𑛟𑛠𑛡𑛢𑛣
   0x11730, // Ahom 𑜰𑜱𑜲𑜳𑜴𑜵𑜶𑜷𑜸𑜹
   0x118E0, // Warang Citi 𑣠𑣡𑣢𑣣𑣤𑣥𑣦𑣧𑣨𑣩
   0x11950, // Dives Akuru 𑥐𑥑𑥒𑥓𑥔𑥕𑥖𑥗𑥘𑥙
-  0x11BF0, // Khitan Small Script 𑯰𑯱𑯲𑯳𑯴𑯵𑯶𑯷𑯸𑯹
+  0x11BF0, // Sunuwar 𑯰𑯱𑯲𑯳𑯴𑯵𑯶𑯷𑯸𑯹
   0x11C50, // Bhaiksuki 𑱐𑱑𑱒𑱓𑱔𑱕𑱖𑱗𑱘𑱙
   0x11D50, // Masaram Gondi 𑵐𑵑𑵒𑵓𑵔𑵕𑵖𑵗𑵘𑵙
   0x11DA0, // Gunjala Gondi 𑶠𑶡𑶢𑶣𑶤𑶥𑶦𑶧𑶨𑶩
+  0x11DE0, // Tolong Siki 𑷠𑷡𑷢𑷣𑷤𑷥𑷦𑷧𑷨𑷩
   0x11F50, // Kawi 𑽐𑽑𑽒𑽓𑽔𑽕𑽖𑽗𑽘𑽙
+  0x16130, // Gurung Khema 𖄰𖄱𖄲𖄳𖄴𖄵𖄶𖄷𖄸𖄹
   0x16A60, // Mro 𖩠𖩡𖩢𖩣𖩤𖩥𖩦𖩧𖩨𖩩
   0x16AC0, // Tangsa 𖫀𖫁𖫂𖫃𖫄𖫅𖫆𖫇𖫈𖫉
   0x16B50, // Pahawh Hmong 𖭐𖭑𖭒𖭓𖭔𖭕𖭖𖭗𖭘𖭙
+  0x16D70, // Kirat Rai 𖵰𖵱𖵲𖵳𖵴𖵵𖵶𖵷𖵸𖵹
+  0x1CCF0, // Outlined 𜳰𜳱𜳲𜳳𜳴𜳵𜳶𜳷𜳸𜳹
   0x1E140, // Nyiakeng Puachue Hmong 𞅀𞅁𞅂𞅃𞅄𞅅𞅆𞅇𞅈𞅉
   0x1E2F0, // Wancho 𞋰𞋱𞋲𞋳𞋴𞋵𞋶𞋷𞋸𞋹
   0x1E4F0, // Nag Mundari 𞓰𞓱𞓲𞓳𞓴𞓵𞓶𞓷𞓸𞓹
+  0x1E5F1, // Ol Onal 𞗱𞗲𞗳𞗴𞗵𞗶𞗷𞗸𞗹𞗺
   0x1E950, // Adlam 𞥐𞥑𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞥙
   0x1FBF0, // Segmented digit symbols 🯰🯱🯲🯳🯴🯵🯶🯷🯸🯹
 ];
